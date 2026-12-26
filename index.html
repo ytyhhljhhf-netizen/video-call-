@@ -1,16 +1,111 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="bn">
-<meta charset="utf-8">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ভিডিও কল</title>
-<body style="font-family:sans-serif;padding:20px">
+<title>ভিডিও কল বুকিং</title>
+<style>
+body{font-family:Arial;background:#f3f4f6;text-align:center;padding:15px}
+.box{background:white;padding:20px;border-radius:15px;max-width:420px;margin:auto}
+h2{color:#087d43}
+.pkg,button{display:block;width:100%;padding:14px;margin:10px 0;
+background:#087d43;color:white;border:0;border-radius:9px;font-size:16px}
+input,select{box-sizing:border-box;width:100%;padding:13px;margin:7px 0;
+border:1px solid #ccc;border-radius:8px;font-size:15px}
+.info{background:#eee;padding:14px;border-radius:10px;margin:15px 0}
+.small{font-size:13px;color:#555}
+</style>
+</head>
+<body>
+<div class="box">
+
 <h2>ভিডিও কল প্যাকেজ</h2>
-<ul>
-<li>১০ মিনিট — ৩১০ টাকা</li>
-<li>২০ মিনিট — ৪১০ টাকা</li>
-<li>৩০ মিনিট — ৫১০ টাকা</li>
-<li>৬০ মিনিট — ১,০২০ টাকা</li>
-</ul>
-<p>শুধু প্রাপ্তবয়স্কদের জন্য। দুজনের সম্মতি প্রয়োজন।</p>
+<p>আপনার পছন্দের সময় নির্বাচন করুন</p>
+
+<button class="pkg" onclick="choose(10,310)">১০ মিনিট — ৩১০ টাকা</button>
+<button class="pkg" onclick="choose(20,410)">২০ মিনিট — ৪১০ টাকা</button>
+<button class="pkg" onclick="choose(30,510)">৩০ মিনিট — ৫১০ টাকা</button>
+<button class="pkg" onclick="choose(60,1020)">৬০ মিনিট — ১০২০ টাকা</button>
+
+<div class="info" id="info">এখনো কোনো প্যাকেজ নির্বাচন করেননি।</div>
+
+<h3>বাংলাদেশি পেমেন্ট</h3>
+<p>বিকাশ পার্সোনাল নম্বর</p>
+<h3>01976010982</h3>
+<button onclick="copyText('01976010982')">বিকাশ নম্বর কপি করুন</button>
+
+<h3>বিদেশি গ্রাহক</h3>
+<p>আন্তর্জাতিক পেমেন্টের ব্যবস্থা করতে অ্যাডমিনের সঙ্গে যোগাযোগ করুন।</p>
+
+<hr>
+<h3>পেমেন্টের তথ্য জমা দিন</h3>
+
+<input id="sender" placeholder="আপনার নাম">
+<input id="number" placeholder="যে নম্বর থেকে টাকা পাঠিয়েছেন">
+<input id="reference" placeholder="TrxID অথবা রেফারেন্স নম্বর">
+<input id="amount" type="number" placeholder="কত টাকা পাঠিয়েছেন">
+
+<button onclick="makeMessage()">পেমেন্টের তথ্য কপি করুন</button>
+
+<div class="info">
+<p>আপনার IMO নম্বর</p>
+<h3>01976010982</h3>
+<button onclick="copyText('01976010982')">IMO নম্বর কপি করুন</button>
+<p class="small">তথ্য কপি করে IMO-তে অ্যাডমিনকে পাঠান।</p>
+</div>
+
+<div class="info">
+<strong>গুরুত্বপূর্ণ</strong>
+<p>পেমেন্ট যাচাই অ্যাডমিন নিজে করবেন। টাকা পাওয়া নিশ্চিত না হওয়া পর্যন্ত বুকিং অনুমোদিত হবে না।</p>
+</div>
+
+</div>
+
+<script>
+let selectedMinutes=0;
+let selectedAmount=0;
+
+function choose(minutes,amount){
+selectedMinutes=minutes;
+selectedAmount=amount;
+document.getElementById("info").innerHTML=
+"<h3>প্যাকেজ নির্বাচন হয়েছে</h3>"+
+"<p>সময়: "+minutes+" মিনিট</p>"+
+"<p>মূল্য: "+amount+" টাকা</p>";
+document.getElementById("amount").value=amount;
+}
+
+function copyText(value){
+navigator.clipboard.writeText(value)
+.then(()=>alert("কপি হয়েছে: "+value))
+.catch(()=>alert("কপি করা যায়নি।"));
+}
+
+function makeMessage(){
+if(!selectedMinutes){alert("আগে প্যাকেজ নির্বাচন করুন");return;}
+
+let name=document.getElementById("sender").value;
+let number=document.getElementById("number").value;
+let reference=document.getElementById("reference").value;
+let amount=document.getElementById("amount").value;
+
+if(!name||!number||!reference||!amount){
+alert("সব তথ্য পূরণ করুন");return;
+}
+
+let msg="ভিডিও কল বুকিংয়ের তথ্য\n"+
+"নাম: "+name+"\n"+
+"প্রেরকের নম্বর: "+number+"\n"+
+"রেফারেন্স: "+reference+"\n"+
+"সময়: "+selectedMinutes+" মিনিট\n"+
+"টাকা: "+amount+" টাকা\n"+
+"অ্যাডমিন IMO: 01976010982";
+
+navigator.clipboard.writeText(msg)
+.then(()=>alert("তথ্য কপি হয়েছে। এখন IMO-তে পাঠিয়ে দিন।"))
+.catch(()=>alert("কপি হয়নি। আবার চেষ্টা করুন।"));
+}
+</script>
+
 </body>
 </html>
